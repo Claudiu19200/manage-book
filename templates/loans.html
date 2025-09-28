@@ -1,0 +1,23 @@
+{% extends 'base.html' %} {% block content %}
+<h1>Manage Loans</h1>
+<form method="POST">
+  <label>User Name:</label><input type="text" name="user_name" required /><br />
+  <label>Book:</label>
+  <select name="book_id" required>
+    {% for book in books %}
+    <option value="{{ book.id }}">{{ book.title }}</option>
+    {% endfor %}</select
+  ><br />
+  <button type="submit">Borrow Book</button>
+</form>
+<h2>Current Loans</h2>
+<ul>
+  {% for loan in loans %}
+  <li>
+    {{ loan.user_name }} borrowed {{ loan.book.title }} on {{ loan.loan_date }}
+  </li>
+  {% else %}
+  <li>No loans found.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
